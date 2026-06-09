@@ -11,26 +11,38 @@ def main() -> None:
 
     while not session.is_done:
         state = session.start_round()
+        if state is None:
+            break
+
         print(f"\n--- Word {state.round}/{state.total_rounds} ---")
 
         while not state.over:
             print(f"Attempts left: {state.remaining_attempts}")
-            guess = input("Guess (5 letters): ").strip().lower()
+            try:
+                guess = input("Guess (5 letters): ").strip().lower()
+            except EOFError:
+                print("\nInput closed. Exiting.")
+                return
 
             if len(guess) != 5 or not guess.isalpha():
                 print("  Invalid. Must be 5 letters.")
                 continue
 
-            feedback, state = session.submit_guess(guess)
+            try:
+                feedback, state = session.submit_guess(guess)
+            except ValueError as e:
+                print(f"  {e}")
+                continue
+
             parts = [f"{g.upper()}{_symbol(s)}" for g, s in feedback]
             print("  " + " ".join(parts))
 
         if state.won:
             print(f"  Won in {len(state.guesses)}!")
         else:
-            print(f"  Lost. Answer was revealed next round.")
+            print(f"  Lost. The word was: {state.answer}")
 
-    print(f"\nScore: {session.score}/{session._total}")
+    print(f"\nScore: {session.score}/{session.total_rounds}")
     print(f"Log saved to {session.log_path}")
 
 
@@ -50,7 +62,7 @@ def test_state_dump() -> None:
     feedback, state = session.submit_guess("crane")
     pprint(state.to_dict())
 
-    print(f"\nScore: {session.score}/{session._total}")
+    print(f"\nScore: {session.score}/{session.total_rounds}")
 
 
 def run_llm_example() -> None:
@@ -79,7 +91,7 @@ def test_all_rounds() -> None:
         else:
             print(f"  Lost.")
 
-    print(f"\nScore: {session.score}/{session._total}")
+    print(f"\nScore: {session.score}/{session.total_rounds}")
     print(f"Log saved to {session.log_path}")
 
 

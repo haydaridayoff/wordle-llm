@@ -4,10 +4,12 @@ import pytest
 
 from wordle.api import WordleSession, GameState
 
+TEST_WORDS = ["crane", "slime", "brain", "tiger", "piano", "hello"]
+
 
 @pytest.fixture
 def session(tmp_path: pathlib.Path) -> WordleSession:
-    return WordleSession(log_dir=tmp_path)
+    return WordleSession(log_dir=tmp_path, words=TEST_WORDS, answer_count=5)
 
 
 class TestWordleSession:
@@ -15,7 +17,7 @@ class TestWordleSession:
         state = session.start_round()
         assert isinstance(state, GameState)
         assert state.round == 1
-        assert state.total_rounds == 10
+        assert state.total_rounds == 5
         assert not state.over
 
     def test_round_increments_after_completion(self, session: WordleSession):
@@ -47,7 +49,7 @@ class TestWordleSession:
         assert session.score == 1
 
     def test_is_done_after_all_rounds(self, session: WordleSession):
-        for _ in range(10):
+        for _ in range(5):
             session.start_round()
             for _ in range(6):
                 _, state = session.submit_guess("hello")
@@ -70,6 +72,11 @@ class TestWordleSession:
         with pytest.raises(ValueError, match="5 alphabetic"):
             session.submit_guess("hel12")
 
+    def test_submit_word_not_in_valid_set_raises(self, session: WordleSession):
+        session.start_round()
+        with pytest.raises(ValueError, match="valid word list"):
+            session.submit_guess("zzzzz")
+
     def test_get_state_returns_none_before_start(self, session: WordleSession):
         assert session.get_state() is None
 
@@ -80,35 +87,55 @@ class TestWordleSession:
         assert len(state.guesses) == 1
         assert not state.over
 
+    def test_round_limit_shortens_session(self, tmp_path: pathlib.Path):
+        s = WordleSession(log_dir=tmp_path, words=TEST_WORDS, round_limit=2)
+        rounds_played = 0
+        while not s.is_done and s.start_round() is not None:
+            for _ in range(6):
+                _, state = s.submit_guess("hello")
+                if state.over:
+                    break
+            rounds_played += 1
+        assert rounds_played == 2
+        assert s.is_done
+
+    def test_total_rounds_respects_round_limit(self, tmp_path: pathlib.Path):
+        s = WordleSession(log_dir=tmp_path, words=TEST_WORDS, round_limit=3)
+        assert s.total_rounds == 3
+
+    def test_total_rounds_defaults_to_answer_count(self, tmp_path: pathlib.Path):
+        s = WordleSession(log_dir=tmp_path, words=TEST_WORDS, answer_count=5)
+        assert s.total_rounds == 5
+
     def test_csv_log_written_on_win(self, tmp_path: pathlib.Path):
-        s = WordleSession(log_dir=tmp_path)
+        s = WordleSession(log_dir=tmp_path, words=TEST_WORDS)
         s.start_round()
         s.submit_guess("crane")
         csv_files = list(tmp_path.iterdir())
         assert len(csv_files) == 1
-        content = csv_files[0].read_text()
+        content = csv_files[0].read_text(encoding="utf-8")
         assert "crane" in content
         assert "win" in content
 
     def test_csv_log_written_on_lose(self, tmp_path: pathlib.Path):
-        s = WordleSession(log_dir=tmp_path)
+        s = WordleSession(log_dir=tmp_path, words=TEST_WORDS)
         s.start_round()
         for _ in range(6):
             s.submit_guess("hello")
         csv_files = list(tmp_path.iterdir())
         assert len(csv_files) == 1
-        content = csv_files[0].read_text()
+        content = csv_files[0].read_text(encoding="utf-8")
         assert "lose" in content
 
     def test_log_path_property(self, tmp_path: pathlib.Path):
-        s = WordleSession(log_dir=tmp_path)
+        s = WordleSession(log_dir=tmp_path, words=TEST_WORDS)
         assert s.log_path.parent == tmp_path
         assert s.log_path.name.endswith(".csv")
 
     def test_log_path_default(self):
         s = WordleSession()
         assert "saved-log" in str(s.log_path)
-        assert s.log_path.exists()
+        assert s.log_path.parent.exists()
 
 
 class TestGameState:
@@ -116,7 +143,7 @@ class TestGameState:
         state = session.start_round()
         d = state.to_dict()
         assert d["round"] == 1
-        assert d["total_rounds"] == 10
+        assert d["total_rounds"] == 5
         assert d["guesses"] == []
         assert d["remaining_attempts"] == 6
         assert d["won"] is False
@@ -132,3 +159,16 @@ class TestGameState:
         assert len(d["guesses"][0]) == 5
         assert "letter" in d["guesses"][0][0]
         assert "status" in d["guesses"][0][0]
+
+    def test_to_dict_includes_answer_on_game_over(self, session: WordleSession):
+        session.start_round()
+        _, state = session.submit_guess("crane")
+        d = state.to_dict()
+        assert d["answer"] == "crane"
+
+    def test_to_dict_no_answer_during_game(self, session: WordleSession):
+        session.start_round()
+        session.submit_guess("hello")
+        state = session.get_state()
+        d = state.to_dict()
+        assert "answer" not in d

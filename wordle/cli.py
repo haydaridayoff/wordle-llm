@@ -1,8 +1,9 @@
 import pathlib
+from typing import Final
 
 from wordle.api import WordleSession, MAX_ATTEMPTS
 
-STATUS_SYMBOLS = {
+STATUS_SYMBOLS: Final[dict[str, str]] = {
     "correct": "\u2713",
     "present": "~",
     "absent": "\u2717",
@@ -33,13 +34,22 @@ def main() -> None:
         while not state.over:
             print(f"Attempt {len(state.guesses) + 1}/{MAX_ATTEMPTS}")
 
-            guess = input("Enter your guess: ").strip().lower()
+            try:
+                guess = input("Enter your guess: ").strip().lower()
+            except EOFError:
+                print("\nInput closed. Exiting.")
+                return
 
             if len(guess) != 5 or not guess.isalpha():
                 print("Guess must be exactly 5 letters.\n")
                 continue
 
-            feedback, state = session.submit_guess(guess)
+            try:
+                feedback, state = session.submit_guess(guess)
+            except ValueError as e:
+                print(f"{e}\n")
+                continue
+
             print(_format_feedback(feedback))
             print()
 
@@ -49,10 +59,10 @@ def main() -> None:
                 f"{'es' if len(state.guesses) > 1 else ''}!"
             )
         else:
-            print(f"You lost!")
+            print(f"You lost! The word was: {state.answer}")
 
     print(f"\n=== Game Over ===")
-    print(f"Final score: {session.score}/{session._total}")
+    print(f"Final score: {session.score}/{session.total_rounds}")
     print(f"Log saved to {session.log_path}")
 
 

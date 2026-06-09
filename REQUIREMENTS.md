@@ -20,7 +20,7 @@ A CLI Wordle clone with symbol/text feedback, a bundled word list, and unit test
 
 ## Word List
 - data/words.txt
-- 10 common 5-letter words (prototype)
-- First 5 words form the answer pool
+- ~2000 common 5-letter words
+- First 200 words form the answer pool
 - All words are valid guesses
 - One word per line, lowercase

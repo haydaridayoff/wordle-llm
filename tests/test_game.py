@@ -1,6 +1,6 @@
 import pytest
 
-from wordle.game import WordleGame
+from wordle.game import WordleGame, MAX_ATTEMPTS
 
 
 class TestGuess:
@@ -81,13 +81,26 @@ class TestWinLoss:
         game.guess("slime")
         assert game.remaining_attempts == 5
 
-    def test_cannot_guess_after_game_over(self):
+    def test_lost_with_zero_remaining_attempts(self):
         game = WordleGame("crane")
         guesses = ["slime", "brain", "tiger", "piano", "grape", "lemon"]
         for g in guesses:
             game.guess(g)
         assert game.is_lost()
         assert game.remaining_attempts == 0
+
+    def test_guess_after_game_over_raises(self):
+        game = WordleGame("crane")
+        for g in ["slime", "brain", "tiger", "piano", "grape", "lemon"]:
+            game.guess(g)
+        with pytest.raises(RuntimeError, match="already over"):
+            game.guess("hello")
+
+    def test_guess_after_win_raises(self):
+        game = WordleGame("crane")
+        game.guess("crane")
+        with pytest.raises(RuntimeError, match="already over"):
+            game.guess("hello")
 
 
 class TestInvalidGuesses:
@@ -100,6 +113,16 @@ class TestInvalidGuesses:
         game = WordleGame("crane")
         with pytest.raises(ValueError, match="only letters"):
             game.guess("hel12")
+
+    def test_not_in_valid_words_raises(self):
+        game = WordleGame("crane", valid_words={"crane", "slime", "brain"})
+        with pytest.raises(ValueError, match="valid word list"):
+            game.guess("zzzzz")
+
+    def test_in_valid_words_accepted(self):
+        game = WordleGame("crane", valid_words={"crane", "slime", "brain"})
+        game.guess("slime")
+        assert len(game.guesses()) == 1
 
 
 class TestGuessesProperty:

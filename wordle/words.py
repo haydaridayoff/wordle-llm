@@ -13,16 +13,16 @@ def load_words(path: str | pathlib.Path | None = None) -> list[str]:
     if path is None:
         path = words_path()
     words: list[str] = []
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         for line in f:
             word = line.strip().lower()
-            if len(word) == 5 and word.isalpha():
+            if len(word) == 5 and word.isascii() and word.isalpha():
                 words.append(word)
     return words
 
 
 def load_answer_pool(
-    path: str | pathlib.Path | None = None, count: int = 5
+    path: str | pathlib.Path | None = None, count: int = 200
 ) -> list[str]:
     all_words = load_words(path)
     return all_words[:count]

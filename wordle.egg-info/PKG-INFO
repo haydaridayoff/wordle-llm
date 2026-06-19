@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: wordle
+Version: 0.1.0
+Summary: A CLI Wordle clone
+Requires-Python: >=3.10
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Provides-Extra: openai
+Requires-Dist: openai; extra == "openai"
+Provides-Extra: dotenv
+Requires-Dist: python-dotenv; extra == "dotenv"

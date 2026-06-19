@@ -1,0 +1,9 @@
+
+[dev]
+pytest
+
+[dotenv]
+python-dotenv
+
+[openai]
+openai

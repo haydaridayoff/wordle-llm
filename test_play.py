@@ -1,5 +1,6 @@
 from wordle.api import WordleSession
 from wordle.llm_player import LlmPlayer
+from wordle.state_renderer import render_game_state
 
 
 def _symbol(status: str) -> str:
@@ -93,6 +94,142 @@ def test_all_rounds() -> None:
 
     print(f"\nScore: {session.score}/{session.total_rounds}")
     print(f"Log saved to {session.log_path}")
+
+
+def run_debate_example() -> None:
+    from wordle.agent_player import AgentPlayer
+
+    def dummy_negative(
+        state: dict, strategy: str, proposal_guess: str, proposal_reasoning: str
+    ) -> str:
+        return f"Analysis of game state: {len(state['guesses'])} guesses made. Judge proposed {proposal_guess}."
+
+    def dummy_affirmative(
+        state: dict, strategy: str, critique: str, proposal_guess: str, proposal_reasoning: str
+    ) -> tuple[str, str]:
+        return "crane", "Based on frequency analysis, CRANE is optimal."
+
+    def dummy_judge(
+        state: dict, strategy: str, transcript: list[dict]
+    ) -> tuple[str, str, str]:
+        if len(transcript) == 0:
+            return "crane", "CRANE is a solid starting word.", "debate"
+        return "salet", "SALET covers more common letters.", "guess"
+
+    session = WordleSession()
+    player = AgentPlayer(session, dummy_negative, dummy_affirmative, dummy_judge, verbose=True)
+    player.run()
+
+
+def run_debate_example_newbie() -> None:
+    from wordle.agent_player import AgentPlayer
+    from wordle.words import load_words
+
+    def dummy_negative(
+        state: dict, strategy: str, proposal_guess: str, proposal_reasoning: str
+    ) -> str:
+        return f"No strategy hints available. Guesses so far: {len(state['guesses'])}. Judge proposed {proposal_guess}."
+
+    def dummy_affirmative(
+        state: dict, strategy: str, critique: str, proposal_guess: str, proposal_reasoning: str
+    ) -> tuple[str, str]:
+        return "crane", "CRANE is a common starting word."
+
+    def dummy_judge(
+        state: dict, strategy: str, transcript: list[dict]
+    ) -> tuple[str, str, str]:
+        if len(transcript) == 0:
+            return "crane", "CRANE is a safe choice.", "debate"
+        return "salet", "SALET is a better alternative.", "guess"
+
+    session = WordleSession(answer_count=3)
+    words = set(load_words())
+    player = AgentPlayer(
+        session,
+        dummy_negative,
+        dummy_affirmative,
+        dummy_judge,
+        valid_words=words,
+    )
+    player.run()
+
+
+def run_deepseek_debate_example() -> None:
+    import os
+    from dotenv import load_dotenv
+
+    load_dotenv(override=True)
+    api_key = os.environ.get("DEEPSEEK_API_KEY", "")
+
+    from wordle.llm_callables import (
+        create_deepseek_negative,
+        create_deepseek_affirmative,
+        create_deepseek_judge,
+    )
+    from wordle.agent_player import AgentPlayer
+    from wordle.api import WordleSession
+
+    session = WordleSession(answer_count=5)
+    player = AgentPlayer(
+        session,
+        create_deepseek_negative(api_key),
+        create_deepseek_affirmative(api_key),
+        create_deepseek_judge(api_key),
+        verbose=True,
+    )
+    player.run()
+
+
+def run_single_llm_example() -> None:
+    from wordle.single_llm_player import SingleLlmPlayer
+
+    def dummy_llm(prompt: str) -> tuple[str, str]:
+        return "crane", "Always guess CRANE."
+
+    session = WordleSession(answer_count=1)
+    player = SingleLlmPlayer(session, dummy_llm, verbose=True)
+    player.run()
+
+
+def test_state_renderer() -> None:
+    session = WordleSession(answer_count=1)
+    state = session.start_round()
+
+    print("=== Turn 1: Empty state ===")
+    print(render_game_state(state.to_dict()))
+
+    session.submit_guess("crane")
+    state = session.get_state()
+
+    print("\n=== Turn 2: After CRANE ===")
+    print(render_game_state(state.to_dict()))
+
+    session.submit_guess("slate")
+    state = session.get_state()
+
+    print("\n=== Turn 3: After SLATE ===")
+    print(render_game_state(state.to_dict()))
+
+
+def run_single_deepseek_example() -> None:
+    import os
+    from dotenv import load_dotenv
+
+    load_dotenv(override=True)
+    api_key = os.environ.get("DEEPSEEK_API_KEY", "")
+
+    from wordle.llm_callables import create_deepseek_single
+    from wordle.single_llm_player import SingleLlmPlayer
+
+    session = WordleSession(answer_count=5)
+    player = SingleLlmPlayer(
+        session,
+        create_deepseek_single(api_key),
+        use_cot=True,
+        use_expert=True,
+        verbose=True,
+    )
+    player.run()
 
 
 if __name__ == "__main__":

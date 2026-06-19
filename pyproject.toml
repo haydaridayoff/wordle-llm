@@ -13,6 +13,8 @@ wordle = "wordle.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest"]
+openai = ["openai"]
+dotenv = ["python-dotenv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

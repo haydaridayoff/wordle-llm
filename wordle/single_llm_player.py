@@ -3,7 +3,6 @@ from collections.abc import Callable
 from wordle.api import WordleSession
 from wordle.llm_player import MAX_INVALID
 from wordle.prompt_builder import build_prompt
-from wordle.words import valid_word_set
 
 
 class SingleLlmPlayer:
@@ -18,9 +17,7 @@ class SingleLlmPlayer:
     ) -> None:
         self._session = session
         self._llm = llm_callable
-        self._valid_words = (
-            valid_word_set() if valid_words is None else valid_words
-        )
+        self._valid_words = valid_words
         self._use_cot = use_cot
         self._use_expert = use_expert
         self._verbose = verbose
@@ -31,7 +28,6 @@ class SingleLlmPlayer:
             if state is None:
                 break
 
-            print(f"--- Round {state.round}/{state.total_rounds} ---")
             invalid_count = 0
 
             while not state.over:
@@ -51,28 +47,25 @@ class SingleLlmPlayer:
                     print(f"  Reasoning:\n{reasoning}\n  End Reasoning")
 
                 if len(guess) != 5 or not guess.isalpha():
-                    print(f"  LLM returned invalid guess: {guess!r}")
+                    print(f"\033[91m  [INVALID] Guess not 5 letters: {guess}\033[0m")
                     invalid_count += 1
                     if invalid_count >= MAX_INVALID:
-                        print("  Too many invalid guesses, skipping round.")
                         break
                     continue
 
-                if guess not in self._valid_words:
-                    print(f"  LLM returned invalid word: {guess!r}")
+                if self._valid_words is not None and guess not in self._valid_words:
+                    print(f"\033[91m  [INVALID] '{guess}' not in word list\033[0m")
                     invalid_count += 1
                     if invalid_count >= MAX_INVALID:
-                        print("  Too many invalid guesses, skipping round.")
                         break
                     continue
 
                 try:
                     feedback, state = self._session.submit_guess(guess)
                 except ValueError:
-                    print(f"  LLM returned invalid word: {guess!r}")
+                    print(f"\033[91m  [INVALID] ValueError from submit_guess: {guess}\033[0m")
                     invalid_count += 1
                     if invalid_count >= MAX_INVALID:
-                        print("  Too many invalid guesses, skipping round.")
                         break
                     continue
 
@@ -86,7 +79,6 @@ class SingleLlmPlayer:
                 print(f"  Lost. Answer was: {state.answer}")
 
         score = self._session.score
-        print(f"\n=== Game Over ===")
         print(f"Final score: {score}/{self._session.total_rounds}")
         print(f"Log saved to {self._session.log_path}")
         return score

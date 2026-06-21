@@ -130,7 +130,6 @@ class AgentPlayer:
             if state is None:
                 break
 
-            print(f"--- Round {state.round}/{state.total_rounds} ---")
             invalid_count = 0
 
             while not state.over:
@@ -140,36 +139,24 @@ class AgentPlayer:
                 valid = True
 
                 if len(guess) != 5 or not guess.isalpha():
-                    print(f"  LLM returned invalid guess: {guess!r}")
                     invalid_count += 1
                     if invalid_count >= MAX_INVALID:
-                        print("  Too many invalid guesses, skipping round.")
                         break
                     guess = affirmative_guess.strip().lower()
                     if len(guess) != 5 or not guess.isalpha():
-                        print(f"  LLM returned invalid guess: {guess!r}")
                         invalid_count += 1
                         if invalid_count >= MAX_INVALID:
-                            print(
-                                "  Too many invalid guesses, skipping round."
-                            )
                             break
                     valid = False
 
-                if valid and guess not in self._valid_words:
-                    print(f"  LLM returned invalid word: {guess!r}")
+                if valid and self._valid_words is not None and guess not in self._valid_words:
                     invalid_count += 1
                     if invalid_count >= MAX_INVALID:
-                        print("  Too many invalid guesses, skipping round.")
                         break
                     guess = affirmative_guess.strip().lower()
-                    if guess not in self._valid_words:
-                        print(f"  LLM returned invalid word: {guess!r}")
+                    if self._valid_words is not None and guess not in self._valid_words:
                         invalid_count += 1
                         if invalid_count >= MAX_INVALID:
-                            print(
-                                "  Too many invalid guesses, skipping round."
-                            )
                             break
                     continue
 
@@ -179,10 +166,8 @@ class AgentPlayer:
                 try:
                     feedback, state = self._session.submit_guess(guess)
                 except ValueError:
-                    print(f"  LLM returned invalid word: {guess!r}")
                     invalid_count += 1
                     if invalid_count >= MAX_INVALID:
-                        print("  Too many invalid guesses, skipping round.")
                         break
                     continue
 
@@ -198,7 +183,6 @@ class AgentPlayer:
                 print(f"  Lost. Answer was: {state.answer}")
 
         score = self._session.score
-        print(f"\n=== Game Over ===")
         print(f"Final score: {score}/{self._session.total_rounds}")
         print(f"Log saved to {self._session.log_path}")
         return score

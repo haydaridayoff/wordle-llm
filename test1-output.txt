@@ -1,0 +1,600 @@
+--- Word 1/1: JUZZY ---
+  Prompt:
+=== GAME RULES ===
+You are playing Wordle. The rules:
+- A secret 5-letter word has been chosen. You must guess it in 6 attempts.
+- After each guess, each letter receives feedback:
+    - "correct" (green): the letter is in the correct position.
+    - "present" (yellow): the letter is in the word but in a different position.
+    - "absent" (gray): the letter is not in the word.
+- Each guess must be a valid 5-letter word.
+- If a letter appears multiple times in a guess, it may be marked "absent" for
+  some occurrences if the answer contains fewer copies of that letter.
+
+
+=== ADDITIONAL STRATEGIES ===
+Think step by step:
+1. Review the feedback from each previous guess.
+2. Identify which letters are eliminated, confirmed, or present but misplaced.
+3. List possible words that fit the known constraints.
+4. Choose the best next guess that maximizes information gain.
+5. Output your final guess as a single 5-letter word.
+
+
+=== ADDITIONAL STRATEGIES+ ===
+Expert-level guidance:
+- Prioritize words with common vowels (A, E, I, O, U) and frequent consonants (S, T, R, N, L).
+- Avoid reusing eliminated letters.
+- Use feedback to narrow down positions — a "present" letter should be tried in different positions.
+- When multiple candidates exist, prefer words with no duplicate letters to maximize information.
+- Consider the remaining attempt count — be more aggressive early, more conservative late.
+
+
+Previous guesses:
+  No previous guesses.
+
+Remaining attempts: 6
+  End Prompt
+  Reasoning:
+Based on the rules and strategies, since there are no previous guesses, I need to start with a strong opening word that maximizes information gain.
+
+A good first guess uses common vowels and frequent consonants, with no duplicate letters.
+
+**Guess:** CRANE
+  End Reasoning
+  Guess: crane
+  Feedback: C(absent) R(absent) A(absent) N(absent) E(absent)
+  Prompt:
+=== GAME RULES ===
+You are playing Wordle. The rules:
+- A secret 5-letter word has been chosen. You must guess it in 6 attempts.
+- After each guess, each letter receives feedback:
+    - "correct" (green): the letter is in the correct position.
+    - "present" (yellow): the letter is in the word but in a different position.
+    - "absent" (gray): the letter is not in the word.
+- Each guess must be a valid 5-letter word.
+- If a letter appears multiple times in a guess, it may be marked "absent" for
+  some occurrences if the answer contains fewer copies of that letter.
+
+
+=== ADDITIONAL STRATEGIES ===
+Think step by step:
+1. Review the feedback from each previous guess.
+2. Identify which letters are eliminated, confirmed, or present but misplaced.
+3. List possible words that fit the known constraints.
+4. Choose the best next guess that maximizes information gain.
+5. Output your final guess as a single 5-letter word.
+
+
+=== ADDITIONAL STRATEGIES+ ===
+Expert-level guidance:
+- Prioritize words with common vowels (A, E, I, O, U) and frequent consonants (S, T, R, N, L).
+- Avoid reusing eliminated letters.
+- Use feedback to narrow down positions — a "present" letter should be tried in different positions.
+- When multiple candidates exist, prefer words with no duplicate letters to maximize information.
+- Consider the remaining attempt count — be more aggressive early, more conservative late.
+
+
+Previous guesses:
+1. [C, R, A, N, E] -> C:[absent] R:[absent] A:[absent] N:[absent] E:[absent]
+
+Remaining attempts: 5
+  End Prompt
+  Reasoning:
+Based on the feedback from your first guess, all letters in "CRANE" (C, R, A, N, E) are absent from the secret word. This eliminates a common vowel (A, E) and frequent consonants (C, R, N).
+
+Now, I need a word with no repeated letters that uses common remaining vowels (I, O, U) and frequent consonants (S, T, L, D, H, P, M, Y, etc.). A good candidate is **"SOUTH"** — it contains O and U, plus S, T, H, all common letters not yet eliminated.
+
+**Next guess: SOUTH**
+  End Reasoning
+  Guess: south
+  Feedback: S(absent) O(absent) U(present) T(absent) H(absent)
+  Prompt:
+=== GAME RULES ===
+You are playing Wordle. The rules:
+- A secret 5-letter word has been chosen. You must guess it in 6 attempts.
+- After each guess, each letter receives feedback:
+    - "correct" (green): the letter is in the correct position.
+    - "present" (yellow): the letter is in the word but in a different position.
+    - "absent" (gray): the letter is not in the word.
+- Each guess must be a valid 5-letter word.
+- If a letter appears multiple times in a guess, it may be marked "absent" for
+  some occurrences if the answer contains fewer copies of that letter.
+
+
+=== ADDITIONAL STRATEGIES ===
+Think step by step:
+1. Review the feedback from each previous guess.
+2. Identify which letters are eliminated, confirmed, or present but misplaced.
+3. List possible words that fit the known constraints.
+4. Choose the best next guess that maximizes information gain.
+5. Output your final guess as a single 5-letter word.
+
+
+=== ADDITIONAL STRATEGIES+ ===
+Expert-level guidance:
+- Prioritize words with common vowels (A, E, I, O, U) and frequent consonants (S, T, R, N, L).
+- Avoid reusing eliminated letters.
+- Use feedback to narrow down positions — a "present" letter should be tried in different positions.
+- When multiple candidates exist, prefer words with no duplicate letters to maximize information.
+- Consider the remaining attempt count — be more aggressive early, more conservative late.
+
+
+Previous guesses:
+1. [C, R, A, N, E] -> C:[absent] R:[absent] A:[absent] N:[absent] E:[absent]
+2. [S, O, U, T, H] -> S:[absent] O:[absent] U:[present] T:[absent] H:[absent]
+
+Remaining attempts: 4
+  End Prompt
+  Reasoning:
+Let’s review the feedback so far:
+
+**Guess 1: CRANE**
+All letters absent → C, R, A, N, E are not in the word.
+
+**Guess 2: SOUTH**
+- S: absent
+- O: absent
+- U: present (in the word, but not in position 3)
+- T: absent
+- H: absent
+
+So we know:
+- The word contains **U**, but not in position 3.
+- Eliminated letters: C, R, A, N, E, S, O, T, H.
+- Remaining possible letters: B, D, F, G, I, J, K, L, M, P, Q, U, V, W, X, Y, Z.
+- U is confirmed present.
+- The word has 5 letters, U is one of them, and none of the eliminated letters appear.
+
+We need a 5-letter word with U, no repeated letters ideally, and using only the remaining alphabet.
+
+Possible candidates:
+- **BUILD** (B, U, I, L, D) — all letters allowed
+- **GUILD** (G, U, I, L, D)
+- **MULCH** (M, U, L, C, H) — C and H eliminated, so no
+- **PULPY** (P, U, L, P, Y) — duplicate P, but possible
+- **JUMBO** (J, U, M, B, O) — O eliminated
+- **QUIZ** is only 4 letters
+
+Best guess: **BUILD** — uses common consonants, no duplicates, and U in position 2 (new position to test).
+
+**Final guess: BUILD**
+  End Reasoning
+  Guess: build
+  Feedback: B(absent) U(correct) I(absent) L(absent) D(absent)
+  Prompt:
+=== GAME RULES ===
+You are playing Wordle. The rules:
+- A secret 5-letter word has been chosen. You must guess it in 6 attempts.
+- After each guess, each letter receives feedback:
+    - "correct" (green): the letter is in the correct position.
+    - "present" (yellow): the letter is in the word but in a different position.
+    - "absent" (gray): the letter is not in the word.
+- Each guess must be a valid 5-letter word.
+- If a letter appears multiple times in a guess, it may be marked "absent" for
+  some occurrences if the answer contains fewer copies of that letter.
+
+
+=== ADDITIONAL STRATEGIES ===
+Think step by step:
+1. Review the feedback from each previous guess.
+2. Identify which letters are eliminated, confirmed, or present but misplaced.
+3. List possible words that fit the known constraints.
+4. Choose the best next guess that maximizes information gain.
+5. Output your final guess as a single 5-letter word.
+
+
+=== ADDITIONAL STRATEGIES+ ===
+Expert-level guidance:
+- Prioritize words with common vowels (A, E, I, O, U) and frequent consonants (S, T, R, N, L).
+- Avoid reusing eliminated letters.
+- Use feedback to narrow down positions — a "present" letter should be tried in different positions.
+- When multiple candidates exist, prefer words with no duplicate letters to maximize information.
+- Consider the remaining attempt count — be more aggressive early, more conservative late.
+
+
+Previous guesses:
+1. [C, R, A, N, E] -> C:[absent] R:[absent] A:[absent] N:[absent] E:[absent]
+2. [S, O, U, T, H] -> S:[absent] O:[absent] U:[present] T:[absent] H:[absent]
+3. [B, U, I, L, D] -> B:[absent] U:[correct] I:[absent] L:[absent] D:[absent]
+
+Remaining attempts: 3
+  End Prompt
+  Reasoning:
+Let’s review the feedback step by step.
+
+**Guess 1: CRANE** — all absent
+→ Eliminated: C, R, A, N, E
+
+**Guess 2: SOUTH** — S, O, T, H absent; U present (but not in position 3)
+→ Eliminated: S, O, T, H
+→ U is in the word, not in position 3.
+
+**Guess 3: BUILD** — B, I, L, D absent; U correct in position 2
+→ Eliminated: B, I, L, D
+→ U is confirmed in position 2.
+
+So far, the only confirmed letter is **U in position 2**.
+All other letters from guesses are eliminated:
+C, R, A, N, E, S, O, T, H, B, I, L, D.
+
+Remaining possible letters (alphabet minus eliminated):
+F, G, J, K, M, P, Q, V, W, X, Y, Z
+
+We need a 5-letter word:
+_ U _ _ _
+with no repeated letters from the eliminated set, and U in position 2.
+
+Possible candidates:
+- **M U G G Y** (but double G — risky, and Y is okay)
+- **P U R R Y** (R eliminated)
+- **F U Z Z Y** (double Z)
+- **J U M P Y** (valid, all letters allowed)
+- **P U M P Y** (double P)
+- **G U M M Y** (double M)
+- **K U M Q U A T** (too long) — no.
+
+Best candidate with no repeats and common letters: **J U M P Y**
+But J is uncommon. Let’s check **F U Z Z Y** — double Z reduces info.
+
+Better: **M U C H Y** — C eliminated.
+**P U G G Y** — double G.
+
+Actually, **J U M P Y** is valid, all letters unused, no repeats, and gives good info on J, M, P, Y.
+
+I’ll go with **JUMPY**.
+
+```plaintext
+JUMPY
+```
+  End Reasoning
+  Prompt:
+=== GAME RULES ===
+You are playing Wordle. The rules:
+- A secret 5-letter word has been chosen. You must guess it in 6 attempts.
+- After each guess, each letter receives feedback:
+    - "correct" (green): the letter is in the correct position.
+    - "present" (yellow): the letter is in the word but in a different position.
+    - "absent" (gray): the letter is not in the word.
+- Each guess must be a valid 5-letter word.
+- If a letter appears multiple times in a guess, it may be marked "absent" for
+  some occurrences if the answer contains fewer copies of that letter.
+
+
+=== ADDITIONAL STRATEGIES ===
+Think step by step:
+1. Review the feedback from each previous guess.
+2. Identify which letters are eliminated, confirmed, or present but misplaced.
+3. List possible words that fit the known constraints.
+4. Choose the best next guess that maximizes information gain.
+5. Output your final guess as a single 5-letter word.
+
+
+=== ADDITIONAL STRATEGIES+ ===
+Expert-level guidance:
+- Prioritize words with common vowels (A, E, I, O, U) and frequent consonants (S, T, R, N, L).
+- Avoid reusing eliminated letters.
+- Use feedback to narrow down positions — a "present" letter should be tried in different positions.
+- When multiple candidates exist, prefer words with no duplicate letters to maximize information.
+- Consider the remaining attempt count — be more aggressive early, more conservative late.
+
+
+Previous guesses:
+1. [C, R, A, N, E] -> C:[absent] R:[absent] A:[absent] N:[absent] E:[absent]
+2. [S, O, U, T, H] -> S:[absent] O:[absent] U:[present] T:[absent] H:[absent]
+3. [B, U, I, L, D] -> B:[absent] U:[correct] I:[absent] L:[absent] D:[absent]
+
+Remaining attempts: 3
+  End Prompt
+  Reasoning:
+Let’s review the feedback step by step.
+
+**From guess 1 (CRANE):**
+All letters (C, R, A, N, E) are absent.
+→ Eliminated: C, R, A, N, E.
+
+**From guess 2 (SOUTH):**
+S, O, T, H are absent.
+U is present (yellow) — it’s in the word but not in position 2.
+→ Eliminated: S, O, T, H.
+→ U is in the word, not in position 2.
+
+**From guess 3 (BUILD):**
+B, I, L, D are absent.
+U is correct (green) — position 2 is now fixed as U.
+→ Eliminated: B, I, L, D.
+→ U is confirmed in position 2.
+
+**So far eliminated letters:**
+A, B, C, D, E, H, I, L, N, O, R, S, T
+Remaining possible letters: F, G, J, K, M, P, Q, U, V, W, X, Y, Z
+U is in position 2.
+
+**Word structure:**
+_ U _ _ _
+No repeated letters (since U is the only known letter and we have many unused consonants).
+
+We need a valid 5-letter word with U in position 2, using only letters from the remaining set.
+
+Possible candidates:
+- **M U G G Y** (but double G — not ideal, and Y is fine)
+- **P U P P Y** (double P — not ideal)
+- **F U Z Z Y** (double Z)
+- **J U M P Y** (good — no repeats)
+- **P U M P K** (not a word)
+- **G U M M Y** (double M)
+- **K U M Q U** (invalid)
+- **M U F F Y** (double F)
+- **F U N K Y** (but N is eliminated)
+- **P U L S E** (L, S, E eliminated)
+
+Best candidate with no repeats and valid: **J U M P Y**
+(J, U, M, P, Y — all allowed, no repeats, U in position 2).
+
+**Next guess:** JUMPY
+  End Reasoning
+  Prompt:
+=== GAME RULES ===
+You are playing Wordle. The rules:
+- A secret 5-letter word has been chosen. You must guess it in 6 attempts.
+- After each guess, each letter receives feedback:
+    - "correct" (green): the letter is in the correct position.
+    - "present" (yellow): the letter is in the word but in a different position.
+    - "absent" (gray): the letter is not in the word.
+- Each guess must be a valid 5-letter word.
+- If a letter appears multiple times in a guess, it may be marked "absent" for
+  some occurrences if the answer contains fewer copies of that letter.
+
+
+=== ADDITIONAL STRATEGIES ===
+Think step by step:
+1. Review the feedback from each previous guess.
+2. Identify which letters are eliminated, confirmed, or present but misplaced.
+3. List possible words that fit the known constraints.
+4. Choose the best next guess that maximizes information gain.
+5. Output your final guess as a single 5-letter word.
+
+
+=== ADDITIONAL STRATEGIES+ ===
+Expert-level guidance:
+- Prioritize words with common vowels (A, E, I, O, U) and frequent consonants (S, T, R, N, L).
+- Avoid reusing eliminated letters.
+- Use feedback to narrow down positions — a "present" letter should be tried in different positions.
+- When multiple candidates exist, prefer words with no duplicate letters to maximize information.
+- Consider the remaining attempt count — be more aggressive early, more conservative late.
+
+
+Previous guesses:
+1. [C, R, A, N, E] -> C:[absent] R:[absent] A:[absent] N:[absent] E:[absent]
+2. [S, O, U, T, H] -> S:[absent] O:[absent] U:[present] T:[absent] H:[absent]
+3. [B, U, I, L, D] -> B:[absent] U:[correct] I:[absent] L:[absent] D:[absent]
+
+Remaining attempts: 3
+  End Prompt
+  Reasoning:
+Based on the feedback:
+
+1. **C, R, A, N, E** — all absent. So letters C, R, A, N, E are eliminated.
+2. **S, O, U, T, H** — S, O, T, H absent; U is present (yellow). So U is in the word but not in position 3.
+3. **B, U, I, L, D** — B, I, L, D absent; U is correct (green) in position 2.
+
+So far:
+- Confirmed: U is in position 2.
+- Present (yellow): U already placed, no other present letters.
+- Eliminated letters: C, R, A, N, E, S, O, T, H, B, I, L, D.
+
+Remaining possible letters: F, G, J, K, M, P, Q, V, W, X, Y, Z.
+
+We need a 5-letter word: _ U _ _ _
+No repeated letters (to maximize info).
+Common consonants: F, G, K, M, P, V, W, Y.
+
+Possible words:
+- **M U G G Y** — but has repeated G, and Y is okay but G repeated reduces info.
+- **P U F F Y** — repeated F.
+- **F U Z Z Y** — repeated Z.
+- **J U M P Y** — no repeats, all letters possible.
+- **K U M Q U** — not a word.
+- **M U C K Y** — C eliminated.
+- **P U M P K** — not a word.
+- **W U M P Y** — not a word.
+- **G U M M Y** — repeats.
+- **F U M B L** — B eliminated.
+
+Best candidate: **J U M P Y** — all letters are from the remaining pool, no repeats, uses common consonants and Y.
+
+Let’s check if it’s a valid word: Yes, "jumpy" is a valid 5-letter word.
+
+**Final guess: JUMPY**
+  End Reasoning
+  Prompt:
+=== GAME RULES ===
+You are playing Wordle. The rules:
+- A secret 5-letter word has been chosen. You must guess it in 6 attempts.
+- After each guess, each letter receives feedback:
+    - "correct" (green): the letter is in the correct position.
+    - "present" (yellow): the letter is in the word but in a different position.
+    - "absent" (gray): the letter is not in the word.
+- Each guess must be a valid 5-letter word.
+- If a letter appears multiple times in a guess, it may be marked "absent" for
+  some occurrences if the answer contains fewer copies of that letter.
+
+
+=== ADDITIONAL STRATEGIES ===
+Think step by step:
+1. Review the feedback from each previous guess.
+2. Identify which letters are eliminated, confirmed, or present but misplaced.
+3. List possible words that fit the known constraints.
+4. Choose the best next guess that maximizes information gain.
+5. Output your final guess as a single 5-letter word.
+
+
+=== ADDITIONAL STRATEGIES+ ===
+Expert-level guidance:
+- Prioritize words with common vowels (A, E, I, O, U) and frequent consonants (S, T, R, N, L).
+- Avoid reusing eliminated letters.
+- Use feedback to narrow down positions — a "present" letter should be tried in different positions.
+- When multiple candidates exist, prefer words with no duplicate letters to maximize information.
+- Consider the remaining attempt count — be more aggressive early, more conservative late.
+
+
+Previous guesses:
+1. [C, R, A, N, E] -> C:[absent] R:[absent] A:[absent] N:[absent] E:[absent]
+2. [S, O, U, T, H] -> S:[absent] O:[absent] U:[present] T:[absent] H:[absent]
+3. [B, U, I, L, D] -> B:[absent] U:[correct] I:[absent] L:[absent] D:[absent]
+
+Remaining attempts: 3
+  End Prompt
+  Reasoning:
+Based on the feedback:
+
+- **Guess 1 (CRANE):** All letters absent → C, R, A, N, E are eliminated.
+- **Guess 2 (SOUTH):** S, O, T, H absent; U is present (yellow) → U is in the word but not in position 2.
+- **Guess 3 (BUILD):** B, I, L, D absent; U is correct (green) in position 2.
+
+So we know:
+- **Position 2 = U** (confirmed)
+- **U is not in position 1, 3, 4, or 5** (already satisfied by position 2)
+- Eliminated letters: C, R, A, N, E, S, O, T, H, B, I, L, D
+- Remaining possible letters: F, G, J, K, M, P, Q, V, W, X, Y, Z
+
+We need a 5-letter word: _ U _ _ _
+No vowels left except U (A, E, I, O are eliminated). So the word must use only consonants and U.
+
+Possible words fitting _U___ with no eliminated letters:
+- **FUMED** (E eliminated) ❌
+- **GUMMY** (G, M, Y — but M repeated, possible)
+- **JUMBO** (B, O eliminated) ❌
+- **MULCH** (L, C, H eliminated) ❌
+- **PULPY** (L, P, Y — L eliminated) ❌
+- **QUERY** (E, R eliminated) ❌
+- **VULVA** (V, L, A — L, A eliminated) ❌
+- **WUSHU** (W, S, H, U — S, H eliminated) ❌
+- **YUMMY** (Y, M — possible)
+- **GUPPY** (G, P, Y — possible)
+- **PUFFY** (P, F, Y — possible)
+- **MUGGY** (M, G, Y — possible)
+- **JUGGY** (J, G, Y — possible)
+- **FUZZY** (F, Z, Y — possible)
+
+Best guess: **FUZZY** — uses F, Z, Y (all new), no duplicates, good coverage.
+
+**Final guess: FUZZY**
+  End Reasoning
+  Prompt:
+=== GAME RULES ===
+You are playing Wordle. The rules:
+- A secret 5-letter word has been chosen. You must guess it in 6 attempts.
+- After each guess, each letter receives feedback:
+    - "correct" (green): the letter is in the correct position.
+    - "present" (yellow): the letter is in the word but in a different position.
+    - "absent" (gray): the letter is not in the word.
+- Each guess must be a valid 5-letter word.
+- If a letter appears multiple times in a guess, it may be marked "absent" for
+  some occurrences if the answer contains fewer copies of that letter.
+
+
+=== ADDITIONAL STRATEGIES ===
+Think step by step:
+1. Review the feedback from each previous guess.
+2. Identify which letters are eliminated, confirmed, or present but misplaced.
+3. List possible words that fit the known constraints.
+4. Choose the best next guess that maximizes information gain.
+5. Output your final guess as a single 5-letter word.
+
+
+=== ADDITIONAL STRATEGIES+ ===
+Expert-level guidance:
+- Prioritize words with common vowels (A, E, I, O, U) and frequent consonants (S, T, R, N, L).
+- Avoid reusing eliminated letters.
+- Use feedback to narrow down positions — a "present" letter should be tried in different positions.
+- When multiple candidates exist, prefer words with no duplicate letters to maximize information.
+- Consider the remaining attempt count — be more aggressive early, more conservative late.
+
+
+Previous guesses:
+1. [C, R, A, N, E] -> C:[absent] R:[absent] A:[absent] N:[absent] E:[absent]
+2. [S, O, U, T, H] -> S:[absent] O:[absent] U:[present] T:[absent] H:[absent]
+3. [B, U, I, L, D] -> B:[absent] U:[correct] I:[absent] L:[absent] D:[absent]
+
+Remaining attempts: 3
+  End Prompt
+  Reasoning:
+Let’s review the feedback so far:
+
+**Guess 1: CRANE**
+All letters absent → C, R, A, N, E are eliminated.
+
+**Guess 2: SOUTH**
+S, O, T, H absent → S, O, T, H eliminated.
+U is present (yellow) → U is in the word, but not in position 2.
+
+**Guess 3: BUILD**
+B, I, L, D absent → B, I, L, D eliminated.
+U is correct (green) → U is in position 2.
+
+So far, confirmed:
+- **Position 2: U**
+- **U is the only known letter so far**.
+- Eliminated letters: C, R, A, N, E, S, O, T, H, B, I, L, D.
+
+Remaining possible letters:
+F, G, J, K, M, P, Q, V, W, X, Y, Z (and maybe U already used).
+
+We need a 5-letter word: _ U _ _ _
+With no repeated letters (since we have few known), and using common consonants.
+
+Possible candidates:
+- **M U G G Y** (but duplicate G, and Y is okay) — but G repeated might waste info.
+- **P U R S E** (R and E eliminated) — no.
+- **F U Z Z Y** (duplicate Z) — possible but risky.
+- **J U M P Y** — J, M, P, Y all unused, no repeats.
+- **K U M Q U** — invalid, Q needs U but duplicate U.
+- **M U C H** — too short.
+- **P U L S E** — L and E eliminated.
+- **W U M P Y** — W, M, P, Y all unused, no repeats.
+- **G U M P Y** — G, M, P, Y all unused.
+
+Best candidate: **JUMPY** — uses J, U, M, P, Y, no repeats, all letters still possible.
+
+Final guess: **JUMPY**
+  End Reasoning
+  Prompt:
+=== GAME RULES ===
+You are playing Wordle. The rules:
+- A secret 5-letter word has been chosen. You must guess it in 6 attempts.
+- After each guess, each letter receives feedback:
+    - "correct" (green): the letter is in the correct position.
+    - "present" (yellow): the letter is in the word but in a different position.
+    - "absent" (gray): the letter is not in the word.
+- Each guess must be a valid 5-letter word.
+- If a letter appears multiple times in a guess, it may be marked "absent" for
+  some occurrences if the answer contains fewer copies of that letter.
+
+
+=== ADDITIONAL STRATEGIES ===
+Think step by step:
+1. Review the feedback from each previous guess.
+2. Identify which letters are eliminated, confirmed, or present but misplaced.
+3. List possible words that fit the known constraints.
+4. Choose the best next guess that maximizes information gain.
+5. Output your final guess as a single 5-letter word.
+
+
+=== ADDITIONAL STRATEGIES+ ===
+Expert-level guidance:
+- Prioritize words with common vowels (A, E, I, O, U) and frequent consonants (S, T, R, N, L).
+- Avoid reusing eliminated letters.
+- Use feedback to narrow down positions — a "present" letter should be tried in different positions.
+- When multiple candidates exist, prefer words with no duplicate letters to maximize information.
+- Consider the remaining attempt count — be more aggressive early, more conservative late.
+
+
+Previous guesses:
+1. [C, R, A, N, E] -> C:[absent] R:[absent] A:[absent] N:[absent] E:[absent]
+2. [S, O, U, T, H] -> S:[absent] O:[absent] U:[present] T:[absent] H:[absent]
+3. [B, U, I, L, D] -> B:[absent] U:[correct] I:[absent] L:[absent] D:[absent]
+
+Remaining attempts: 3
+  End Prompt
+  [user crtl+c]

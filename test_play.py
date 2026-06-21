@@ -1,13 +1,39 @@
-from wordle.api import WordleSession
+from collections.abc import Callable
+
+from wordle.api import LooseWordleSession, WordleSession
 from wordle.llm_player import LlmPlayer
 from wordle.state_renderer import render_game_state
+
+
+def run_specific_words(
+    words: list[str],
+    player_factory: Callable[[WordleSession], object],
+    loose: bool = False,
+) -> None:
+    session_cls = LooseWordleSession if loose else WordleSession
+    for i, word in enumerate(words):
+        session = session_cls(answer_count=1, words=[word])
+        player = player_factory(session)
+        print(f"\n--- Word {i + 1}/{len(words)}: {word.upper()} ---")
+        player.run()
 
 
 def _symbol(status: str) -> str:
     return {"correct": "[OK]", "present": "~", "absent": "[X]"}[status]
 
 
-def main() -> None:
+def run_many_words(
+    player_factory: Callable[[WordleSession], object],
+    word_count: int = 200,
+) -> None:
+    for i in range(word_count):
+        session = WordleSession(answer_count=1)
+        player = player_factory(session)
+        print(f"\n--- Word {i + 1}/{word_count} ---")
+        player.run()
+
+
+def run_interactive() -> None:
     session = WordleSession()
 
     while not session.is_done:
@@ -233,4 +259,4 @@ def run_single_deepseek_example() -> None:
 
 
 if __name__ == "__main__":
-    test_state_dump()
+    run_interactive()

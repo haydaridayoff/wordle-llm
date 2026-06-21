@@ -1,5 +1,5 @@
-﻿import csv
-import datetime
+﻿import datetime
+import json
 import pathlib
 import uuid
 from typing import Literal
@@ -63,11 +63,10 @@ class WordleSession:
         self._session_id = uuid.uuid4().hex
         self._log_dir = pathlib.Path(log_dir) if log_dir else LOG_DIR
         self._log_dir.mkdir(parents=True, exist_ok=True)
-        today = datetime.date.today().strftime("%d-%m-%Y")
-        self._log_path = self._log_dir / f"{self._session_id}-{today}.csv"
+        self._log_path: pathlib.Path | None = None
 
     @property
-    def log_path(self) -> pathlib.Path:
+    def log_path(self) -> pathlib.Path | None:
         return self._log_path
 
     @property
@@ -86,16 +85,16 @@ class WordleSession:
     def current_round(self) -> int:
         return self._current_index + 1
 
-    def _log_round(self, record: dict) -> None:
-        write_header = not self._log_path.exists()
+    def _write_log(self, record: dict) -> None:
         self._log.append(record)
-        with open(self._log_path, "a", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(
-                f, fieldnames=["round", "word", "guesses", "result"]
-            )
-            if write_header:
-                writer.writeheader()
-            writer.writerow(record)
+        word = record["word"]
+        now = datetime.datetime.now()
+        date_str = now.strftime("%Y-%m-%d")
+        time_str = now.strftime("%H%M%S")
+        filename = f"{word}-{date_str}_{time_str}.json"
+        self._log_path = self._log_dir / filename
+        with open(self._log_path, "w", encoding="utf-8") as f:
+            json.dump(record, f, indent=2)
 
     def start_round(self) -> GameState | None:
         if self.is_done:
@@ -119,13 +118,16 @@ class WordleSession:
         state = GameState(self._game, self.current_round, self.total_rounds)
 
         if self._game.is_over():
+            now = datetime.datetime.now()
             record = {
-                "round": self.current_round,
                 "word": self._answer_pool[self._current_index],
-                "guesses": len(self._game.guesses()),
+                "date": now.strftime("%Y-%m-%d"),
+                "time": now.strftime("%H:%M:%S"),
                 "result": "win" if self._game.is_won() else "lose",
+                "guesses": len(self._game.guesses()),
+                "session_id": self._session_id,
             }
-            self._log_round(record)
+            self._write_log(record)
             if self._game.is_won():
                 self.score += 1
             self._current_index += 1
@@ -135,4 +137,14 @@ class WordleSession:
     def get_state(self) -> GameState | None:
         if self._game is None:
             return None
+        return GameState(self._game, self.current_round, self.total_rounds)
+
+
+class LooseWordleSession(WordleSession):
+    def start_round(self) -> GameState | None:
+        if self.is_done:
+            return None
+        self._game = WordleGame(
+            self._answer_pool[self._current_index], valid_words=None
+        )
         return GameState(self._game, self.current_round, self.total_rounds)

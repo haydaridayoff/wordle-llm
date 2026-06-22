@@ -1,0 +1,11 @@
+word,win_rate,mean_guesses,std_guesses,stability
+juzzy,0.0,6.0,0.0,high
+parer,0.4,5.8,0.4472135954999579,moderate
+mummy,0.4,6.0,0.0,high
+verve,0.4,5.6,0.5477225575051661,moderate
+fuzzy,1.0,5.2,0.4472135954999579,moderate
+plate,1.0,3.4,0.5477225575051661,moderate
+chase,1.0,2.8,0.4472135954999579,moderate
+plain,1.0,4.2,0.8366600265340756,low
+thank,1.0,3.6,0.5477225575051661,moderate
+trade,1.0,3.4,1.140175425099138,low

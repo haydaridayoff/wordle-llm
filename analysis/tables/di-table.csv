@@ -1,0 +1,11 @@
+word,win_rate,mean_guesses,di,difficulty
+juzzy,0.0,6.0,1.0,hard
+parer,0.4,5.8,0.7833333333333333,hard
+mummy,0.4,6.0,0.8,hard
+verve,0.4,5.6,0.7666666666666666,hard
+fuzzy,1.0,5.2,0.43333333333333335,easy
+plate,1.0,3.4,0.2833333333333333,easy
+chase,1.0,2.8,0.2333333333333333,easy
+plain,1.0,4.2,0.35000000000000003,easy
+thank,1.0,3.6,0.3,easy
+trade,1.0,3.4,0.2833333333333333,easy
